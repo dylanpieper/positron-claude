@@ -1,0 +1,87 @@
+{
+  "name": "positron-claude",
+  "displayName": "Claude Code Terminal Button",
+  "description": "Start or resume Claude Code from a button in the terminal panel.",
+  "version": "0.1.0",
+  "publisher": "dylanpieper",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dylanpieper/positron-claude"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      {
+        "command": "positronClaude.launch",
+        "title": "Start Claude Code",
+        "category": "Claude",
+        "icon": {
+          "light": "media/claude-ai-logo.png",
+          "dark": "media/claude-ai-logo.png"
+        }
+      },
+      {
+        "command": "positronClaude.split",
+        "title": "Split Terminal with Claude Code",
+        "category": "Claude"
+      },
+      {
+        "command": "positronClaude.resume",
+        "title": "Resume Claude Code Session...",
+        "category": "Claude",
+        "icon": {
+          "light": "media/resume.svg",
+          "dark": "media/resume.svg"
+        }
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "positronClaude.split",
+        "key": "ctrl+shift+\\",
+        "mac": "cmd+shift+\\",
+        "when": "terminalFocus"
+      }
+    ],
+    "terminal": {
+      "profiles": [
+        {
+          "id": "positronClaude.profile",
+          "title": "Claude Code"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "positronClaude.launch",
+          "when": "view == terminal",
+          "group": "navigation@1"
+        },
+        {
+          "command": "positronClaude.resume",
+          "when": "view == terminal",
+          "group": "navigation@1.5"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Claude Code Terminal Button",
+      "properties": {
+        "positronClaude.command": {
+          "type": "string",
+          "default": "claude",
+          "description": "Command that starts Claude Code."
+        }
+      }
+    }
+  }
+}
